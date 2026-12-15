@@ -123,3 +123,7 @@ body {
 .enlace-contacto:hover {
   color: var(--color-acento);
 }
+
+.oculto{
+  display: none;
+}

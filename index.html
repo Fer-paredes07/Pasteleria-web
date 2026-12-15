@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
+<body>
 <!-- Encabezado -->
 <header class="encabezado">
     <h1 class="titulo-principal">Pasteleria Floricely</h1>
@@ -16,17 +17,17 @@
 
 <!-- Barra de filtros-->>
  <nav class="barra-filtros">
-    <button type="button" class="btm-filtro">Todos</button>
-    <button type="button" class="btm-filtro">Infantiles</button>
-    <button type="button" class="btm-filtro">Bodas</button>
-    <button type="button" class="btm-filtro">Galletas</button>
-    <button type="button" class="btm-filtro">alguna otra categoria</button>
+    <button type="button" class="btm-filtro" data-categoria="todos">Todos</button>
+    <button type="button" class="btm-filtro" data-categoria="infantil">Infantiles</button>
+    <button type="button" class="btm-filtro" data-categoria="boda">Bodas</button>
+    <button type="button" class="btm-filtro" data-categoria="galletas">Galletas</button>
+    <button type="button" class="btm-filtro" data-categoria="otra">alguna otra categoria</button>
  </nav>
 
  <!-- Catalogo principal-->
   <main class="Galeria-pasteles">
     <!-- Tarjeta de prueba 1 -->
-     <article class="tarjeta">
+     <article class="tarjeta" data-categoria="boda">
         <img src="assets/PastelBoda1.webp" alt="Pastel de bodas1" class="imagen">
         <h2 class="titulo">Pastel de BODA</h2>
         <p class="descripcion">Pastel de prueba.</p>
@@ -34,7 +35,7 @@
      </article>
      
      <!-- Tarjeta de prueba 2 -->
-      <article class="tarjeta">
+      <article class="tarjeta" data-categoria="infantil">
         <img src="assets/PastelInfantil1.webp" alt="Pastel infantil" class="imagen">
         <h2 class="titulo">Pastel INFANTIL</h2>
         <p class="descripcion">Pastel de prueba.</p>
@@ -42,7 +43,7 @@
       </article>
 
      <!--Tarjeta de prueba 3 -->
-     <article class="tarjeta">
+     <article class="tarjeta" data-categoria="galletas">
         <img src="assets/Galletas1.webp" alt="Galletas" class="imagen">
         <h2 class="titulo">Galletas</h2>
         <p class="descripcion">galleta de prueba</p>
@@ -60,5 +61,7 @@
 
    </footer>
 
+   <script src="js/app.js"></script>
+</body>
 
 </html>
