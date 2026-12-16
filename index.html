@@ -5,27 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pasteleria Floricely</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 <!-- Encabezado -->
 <header class="encabezado">
-    <h1 class="titulo-principal">Pasteleria Floricely</h1>
-    <p class="subtitulo">Ricos pasteles ñam ñam ñam</p>
+   <p class="eslogan">Hechos con amor y los mejores ingredientes</p>
+    <h1 class="titulo-principal">Endulzamos tus momentos <span class="texto-resaltado">más especiales</span></h1>
+    <p class="subtitulo">Explora nuestro catálogo artesanal. 
+      Elige una categoría para descubrir tamaños, sabores 
+   y tiempos de anticipación, y cotiza directo por WhatsApp.</p>
+   
+
+   <div class="botones-hero">
+      <a href="#Catalogo-pasteles" class="btm-primario">Ver Catalogo</a>
+      <a href="#pie-pagina" class="btm-secundario">Ubicacion y redes</a>
+   </div>
 </header>
 
-<!-- Barra de filtros-->>
+<!-- Barra de filtros-->
  <nav class="barra-filtros">
-    <button type="button" class="btm-filtro" data-categoria="todos">Todos</button>
-    <button type="button" class="btm-filtro" data-categoria="infantil">Infantiles</button>
-    <button type="button" class="btm-filtro" data-categoria="boda">Bodas</button>
-    <button type="button" class="btm-filtro" data-categoria="galletas">Galletas</button>
+    <button type="button" class="btm-filtro activo" data-categoria="todos">Todos</button>
+    <button type="button" class="btm-filtro" data-categoria="infantil">🎈Infantiles</button>
+    <button type="button" class="btm-filtro" data-categoria="boda">💍Bodas</button>
+    <button type="button" class="btm-filtro" data-categoria="galletas">🍪Galletas</button>
     <button type="button" class="btm-filtro" data-categoria="otra">alguna otra categoria</button>
  </nav>
 
  <!-- Catalogo principal-->
-  <main class="Galeria-pasteles">
+  <main id="Catalogo-pasteles" class="Galeria-pasteles">
     <!-- Tarjeta de prueba 1 -->
      <article class="tarjeta" data-categoria="boda">
         <img src="assets/PastelBoda1.webp" alt="Pastel de bodas1" class="imagen">
@@ -53,11 +70,37 @@
   </main>
 
   <!-- Pie de pagina -->
-   <footer class pie-pagina>
+   <footer id="pie-pagina" class="pie-pagina">
 
-        <a href="#" target="-blank" class="enlace-contacto">WhatsApp</a>
-        <a href="#" target="_blank" class="enlace-contacto">Instagram</a>
-        <a href="#" targer="_blank" class="enlace-contacto">Facebook</a>
+      <p class="titulo-pie-pagina"> Estamos para servirte</p>
+      <h2>Contactanos y Haz tu Pedido</h2>
+      <p class="texto-llamativo">¿Tienes una idea especial o quieres cotizar un pastel personalizado? no dudes en escribirnos</p>
+
+   <a href="https://wa.me/529994197060?text=Hola,%20quisiera%20cotizar%20un%20pastel"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tarjeta-contacto"
+      >
+      <div class="icono-red">💬</div>
+  
+      <div class="info-red">
+         <h3>WhatsApp Directo</h3>
+         <p>Respuesta rápida para cotizaciones</p>
+         <span class="accion-red">Enviar mensaje →</span>
+      </div>
+   </a>
+
+   <div class="info-inferior-footer">
+
+      <div class="ubicacion"><h4>📍 Ubicación y Entregas</h4>
+         <p class="sub-info-inferior">calle 20, num 117, col centro</p>
+
+      </div>
+      <div class="horario"> <h4>🕒 Horario de Atención</h4>
+         <p class="sub-info-inferior">lunes a viernes de 10 a.m. hasta 7 p.m.</p>
+      </div>
+
+   </div>
 
    </footer>
 
