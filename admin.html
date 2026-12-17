@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Pasteleria Floricely</title>
+
+    <!-- Tipografías elegantes (Serif para títulos + Sans-serif limpia para texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <main class="contenedor-admin"></main>
+   
+    <!-- ========== SECCIÓN DE LOGIN ========== -->
+    <section id="seccion-login" class="tarjeta-admin tarjeta-login">
+      <h1 class="titulo-serif">Pastelería Floricely</h1>
+      <p class="subtitulo">Inicia sesión para administrar el catálogo.</p>
+
+      <form id="form-login" class="formulario-admin">
+        <div class="grupo-campo">
+          <label for="login-email">Correo electrónico</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="ejemplo@correo.com"
+            required
+          />
+        </div>
+
+        <div class="grupo-campo">
+          <label for="login-password">Contraseña</label>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Tu contraseña"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-publicar">Entrar al panel</button>
+      </form>
+    </section>
+
+    <!-- ========== PANEL DE ADMINISTRACIÓN ========== -->
+    <section id="panel-admin" class="oculto">
+
+      <!-- Tarjeta 1: Encabezado del panel -->
+      <header class="tarjeta-admin tarjeta-header">
+        <div class="header-info">
+          <div class="header-titulo-fila">
+            <span class="badge-activo">Panel Activo</span>
+            <h1 class="titulo-serif">Administración del Catálogo</h1>
+          </div>
+          <p class="subtitulo">
+            Agrega nuevos pasteles con fotos desde tu celular o elimina los que ya no hagas.
+            <strong>Los cambios aparecen al instante en la Vista Cliente.</strong>
+          </p>
+        </div>
+
+        <div class="header-acciones">
+          <a href="index.html" class="btn-secundario">Ver catálogo</a>
+          <button type="button" id="btn-cerrar-sesion" class="btn-secundario">
+            Cerrar sesión
+          </button>
+        </div>
+      </header>
+
+      <!-- Tarjeta 2: Formulario para publicar pastel -->
+      <section class="tarjeta-admin">
+        <h2 class="titulo-seccion">
+          <span class="icono-mas">+</span> Publicar Nuevo Pastel
+        </h2>
+
+        <form id="form-pastel" class="formulario-admin">
+          <div class="grupo-campo">
+            <label for="pastel-nombre">NOMBRE DEL PASTEL *</label>
+            <input
+              type="text"
+              id="pastel-nombre"
+              placeholder="Ej. Pastel Tres Leches con Durazno"
+              required
+            />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="pastel-categoria">CATEGORÍA / APARTADO *</label>
+            <select id="pastel-categoria" required>
+              <option value="infantil">Infantil</option>
+              <option value="boda">Bodas</option>
+              <option value="galletas">Galletas</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="pastel-descripcion">PORCIONES Y DESCRIPCIÓN BREVE *</label>
+            <textarea
+              id="pastel-descripcion"
+              rows="3"
+              placeholder="Ej. Para 20 personas • Pan esponjoso de vainilla bañado en tres leches con crema batida y fruta fresca."
+              required
+            ></textarea>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="pastel-precio">PRECIO (OPCIONAL)</label>
+            <input
+              type="text"
+              id="pastel-precio"
+              placeholder="Ej. $480 MXN o Desde $350"
+            />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="pastel-foto">FOTOGRAFÍA DEL PASTEL *</label>
+
+            <!-- Caja clicable para subir foto -->
+            <label for="pastel-foto" class="zona-subida">
+              <span class="icono-camara">📷</span>
+              <strong>Toca para subir foto desde tu galería</strong>
+              <span class="texto-ayuda">JPG, PNG o WEBP</span>
+              <input
+                type="file"
+                id="pastel-foto"
+                accept="image/*"
+                required
+                hidden
+              />
+            </label>
+
+            <!-- Vista previa de la foto (se muestra con JS al elegir archivo) -->
+            <div id="contenedor-vista-previa" class="vista-previa oculto">
+              <img id="img-vista-previa" src="" alt="Vista previa del pastel" />
+              <span class="etiqueta-vista-previa">Vista previa de la foto</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-publicar">✨ Publicar en la Página</button>
+        </form>
+      </section>
+
+      <!-- Tarjeta 3: Lista de pasteles publicados -->
+      <section class="tarjeta-admin">
+        <div class="lista-header">
+          <h2 class="titulo-serif">
+            Pasteles Publicados (<span id="contador-pasteles">0</span>)
+          </h2>
+          <a href="index.html" class="enlace-ver-cliente">
+            Ver cómo lo ven los clientes →
+          </a>
+        </div>
+
+        <div id="lista-pasteles-admin" class="lista-pasteles">
+          <!-- Aquí JS cargará los pasteles desde Supabase -->
+          <p class="subtitulo">Cargando pasteles...</p>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Librería de Supabase y tus scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

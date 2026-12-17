@@ -1,5 +1,5 @@
 const botonesFiltro = document.querySelectorAll(".btm-filtro")
-const tarjetasFiltro = document.querySelectorAll(".tarjeta")
+
 
 botonesFiltro.forEach(boton => {
     boton.addEventListener("click", ()  => {
@@ -10,8 +10,9 @@ botonesFiltro.forEach(boton => {
         })
 
         const filtrobotonElegido = boton.dataset.categoria;
-
         boton.classList.add("activo")
+
+        const tarjetasFiltro = document.querySelectorAll(".tarjeta");
 
         tarjetasFiltro.forEach(tarjeta => {
             const filtrotarjetaelegido = tarjeta.dataset.categoria;
@@ -56,6 +57,7 @@ contenedorGaleria.innerHTML = '';
       <h2>${pastel.nombre}</h2>
       <p>${pastel.descripcion}</p>
       <span class="categoria">${pastel.categoria}</span>
+      ${pastel.precio ? `<p class="precio-pastel">${pastel.precio}</p>` : ''}
       </div>
     `;
 
