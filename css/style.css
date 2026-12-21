@@ -86,9 +86,10 @@ font-family: 'Playfair Display', serif;
 .imagen {
   width: 100%;
   aspect-ratio: 4 / 3; /* Mantiene la misma proporción en celular y laptop */
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
+  background-color: #ffffff;
 }
 
 .titulo {
