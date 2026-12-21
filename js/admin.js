@@ -133,7 +133,7 @@ async function cargarPastelesAdmin() {
   const { data, error } = await clienteSupabase
     .from('pasteles')
     .select('*')
-    
+    .order('created_at', { ascending: false });
 
   if (error) {
     console.error('Error al cargar la lista:', error);

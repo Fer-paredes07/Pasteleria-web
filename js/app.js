@@ -32,6 +32,7 @@ async function cargarPasteles() {
   const {data, error} = await clienteSupabase
   .from('pasteles')
   .select('*')
+  .order('created_at', { ascending: false });
 
   if(error) {
     console.error('Error al cargar los pasteles:', error);
@@ -56,8 +57,8 @@ contenedorGaleria.innerHTML = '';
       <div class="contenido-tarjeta">
       <h2>${pastel.nombre}</h2>
       <p>${pastel.descripcion}</p>
-      <span class="categoria">${pastel.categoria}</span>
       ${pastel.precio ? `<p class="precio-pastel">${pastel.precio}</p>` : ''}
+      <span class="categoria">${pastel.categoria}</span>
       </div>
     `;
 
